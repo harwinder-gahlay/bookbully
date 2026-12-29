@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * BRAND TOKENS
+ * Every color, font, corner and shadow in the product comes from this block.
+ * To apply the final brand kit, change the values here and the two fonts in
+ * lib/fonts.ts. No component holds a color of its own.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-ivory: #f7f5ef;
+  --color-beige: #eae6db;
+  --color-white: #ffffff;
+  --color-ink: #20231f;
+  --color-muted: #5c6058;
+  --color-olive: #3e5039;
+  --color-olive-dark: #2f3d2b;
+  --color-olive-tint: #e3e7dc;
+  --color-line: #dddad1;
+  --color-line-strong: #85877b;
+  --color-danger: #9a3324;
+  --color-danger-tint: #f6e7e2;
+
+  /* Charts. Checked for color-blind separation and contrast on white. */
+  --color-chart-1: #47782f;
+  --color-chart-2: #c08a3e;
+  --color-chart-grid: #e7e4da;
+  --color-chart-empty: #d3cfc3;
+
+  --font-serif: var(--font-heading), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-lift: 0 1px 2px rgb(32 35 31 / 0.05), 0 18px 40px -20px rgb(32 35 31 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  button:not(:disabled), summary, [role="button"], select { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-ivory); }
+  ::selection { background: var(--color-olive); color: var(--color-white); }
+  input[type="date"] { min-width: 0; }
+}
+
+@utility figure {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
